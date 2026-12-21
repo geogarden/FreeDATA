@@ -174,7 +174,7 @@ class RF:
             self.sd_input_stream.start()
 
             self.sd_output_stream = sd.OutputStream(
-                channels=1,
+                channels=2,
                 dtype="int16",
                 callback=self.sd_output_audio_callback,
                 device=out_dev_index,
@@ -381,7 +381,7 @@ class RF:
                 chunk = self.audio_out_queue.get_nowait()
                 audio_8k = self.resampler.resample48_to_8(chunk)
                 audio.calculate_fft(audio_8k, self.ctx.modem_fft, self.ctx.state_manager)
-                outdata[:] = chunk.reshape(outdata.shape)
+                outdata[:] = chunk.reshape(frames, 1)
 
             else:
                 # reset transmitting state only, if we are not actively processing audio

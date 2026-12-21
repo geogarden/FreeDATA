@@ -231,7 +231,7 @@ class SM:
         resources. It handles potential AttributeErrors if the radio manager
         has not been initialized.
         """
-        if hasattr(self.ctx, "radio_manager"):
+        if getattr(self.ctx, "radio_manager", None) is not None:
             self.ctx.radio_manager.stop()
             self.ctx.radio_manager = None
 

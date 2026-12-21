@@ -28,7 +28,7 @@ class AppContext:
         self.schedule_manager = ScheduleManager(self)
         self.service_manager = ServiceManager(self)
         self.websocket_manager = WebsocketManager(self)
-        self.radio_manager = RadioManager(self)
+        self.radio_manager = None
         self.socket_interface_manager = None  # Socket interface instance, We start it as we need it
         self.rf_modem = None  # Modem instnace, we start it as we need it
         self.message_system_db_manager = DatabaseManager(self)

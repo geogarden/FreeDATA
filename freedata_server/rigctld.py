@@ -243,7 +243,7 @@ class radio:
         try:
             if state:
                 try:
-                    ptt_mode = int(PTTMode[self.ptt_mode])
+                    ptt_mode = PTTMode[self.ptt_mode]
                 except Exception:
                     self.log.warning("[RIGCTLD] Invalid or unset ptt_mode, falling back to TX (1)")
                     ptt_mode = PTTMode.TX
